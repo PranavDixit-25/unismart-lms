@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -8,21 +8,12 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('unismart_token'));
   const [loading, setLoading] = useState(true);
 
-  // Set axios default header
-  useEffect(() => {
-    if (token) {
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    } else {
-      delete axios.defaults.headers.common['Authorization'];
-    }
-  }, [token]);
-
   // Load user from token on mount
   useEffect(() => {
     const loadUser = async () => {
       if (token) {
         try {
-          const res = await axios.get('/api/auth/me');
+          const res = await api.get('/auth/me');
           setUser(res.data.user);
         } catch {
           localStorage.removeItem('unismart_token');
@@ -45,7 +36,6 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('unismart_token');
     setToken(null);
     setUser(null);
-    delete axios.defaults.headers.common['Authorization'];
   }, []);
 
   const isAdmin = user?.role === 'super_admin';
