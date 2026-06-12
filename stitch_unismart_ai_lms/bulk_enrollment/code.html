@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bulk Student Upload | UniSmart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0f0069",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "inverse-primary": "#c3c0ff",
+                    "primary": "#3525cd",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#e2e8f8",
+                    "secondary": "#006c49",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#6b00b7",
+                    "inverse-surface": "#2a313d",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary-fixed": "#e2dfff",
+                    "secondary-container": "#6cf8bb",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline": "#777587",
+                    "on-surface-variant": "#464555",
+                    "background": "#f9f9ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-tertiary-container": "#ebd2ff",
+                    "on-surface": "#151c27",
+                    "tertiary-container": "#862dd4",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#151c27",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#2c0051",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container": "#e7eefe",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d3daea",
+                    "surface-tint": "#4d44e3",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-variant": "#dce2f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xxl": "48px",
+                    "gutter": "24px",
+                    "max-width": "1440px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-md-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .drag-over {
+            @apply border-primary bg-primary-fixed ring-4 ring-primary/10;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d8;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- NavigationDrawer (Shared Anchor) -->
+<aside class="hidden md:flex flex-col h-screen sticky top-0 py-lg px-md w-72 bg-surface-container-low border-r border-outline-variant">
+<div class="mb-xxl px-4">
+<span class="text-headline-md font-headline-md font-bold text-primary">UniSmart</span>
+</div>
+<div class="flex items-center gap-md mb-xxl px-4">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary overflow-hidden">
+<img alt="Dr. Sarah Jenkins" data-alt="A professional high-resolution headshot of a female professor in her 40s with a warm, intelligent expression. She is wearing professional academic attire and glasses, set against a blurred background of a modern university library with soft, natural lighting that emphasizes a clean and authoritative academic environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7qwzt0Yi2zwSXLeEV1lSfF_hP1ZUcycjQXSZMusEPlKQ3E5CuLfhbwJUOGKmBXiNoefecnL4xw3xtzILUlvS80-EQFvfVtyO7PRIY9kSaP_XxmkyLVFx65Zq04FiB9Sdc6CXZqvh9QHhoOPZ0No6RcnCQs3kB36HctERKnh8lNbE0GcehpqNmPaS2bEjbbAlLINMEnLGGBB6Ifucj92I849FxyfUGlDspXZ8VqkR5_8yKFzjH-tGALZAAwrdzDEYFw_xnWd204UWM"/>
+</div>
+<div>
+<p class="text-label-md font-label-md font-bold text-on-surface">Dr. Sarah Jenkins</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Senior Faculty, CS Dept</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">supervisor_account</span>
+<span class="font-label-md">Faculty Management</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md">Student Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md">AI Module</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar (Shared Anchor) -->
+<header class="bg-surface border-b border-outline-variant h-16 flex items-center z-40 sticky top-0">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<div class="flex items-center gap-sm">
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="material-symbols-outlined text-primary">school</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">UniSmart</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-label-sm">SJ</div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto px-margin-mobile md:px-margin-desktop py-lg max-w-5xl mx-auto w-full space-y-xl">
+<!-- Header Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<nav class="flex items-center gap-xs text-on-surface-variant mb-xs">
+<span class="text-label-sm font-label-sm">Students</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-label-sm font-label-sm text-primary">Bulk Upload</span>
+</nav>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface">Bulk Student Enrollment</h2>
+<p class="text-body-md text-on-surface-variant mt-xs">Upload student records via Excel or CSV file to enroll them in the system.</p>
+</div>
+<button class="flex items-center justify-center gap-sm bg-surface border border-primary text-primary px-lg py-sm rounded-lg font-label-md hover:bg-primary-fixed transition-all">
+<span class="material-symbols-outlined">download</span>
+                    Download Template
+                </button>
+</section>
+<!-- Grid Layout for Upload and History -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left: Upload Area -->
+<div class="lg:col-span-7 space-y-lg">
+<div class="bg-surface border-2 border-dashed border-outline-variant rounded-xl p-xxl flex flex-col items-center justify-center text-center transition-all cursor-pointer group hover:border-primary" id="drop-zone">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center text-primary mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[40px]">cloud_upload</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Click or drag file to upload</h3>
+<p class="text-body-sm text-on-surface-variant mt-sm">Supported formats: .csv, .xls, .xlsx (Max 10MB)</p>
+<input accept=".csv, .xls, .xlsx" class="hidden" id="file-input" type="file"/>
+<button class="mt-lg bg-primary text-on-primary px-xl py-md rounded-lg font-label-md hover:shadow-md active:scale-95 transition-all" onclick="document.getElementById('file-input').click()">
+                            Select Files
+                        </button>
+</div>
+<!-- Guidelines Card -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg">
+<h4 class="text-label-md font-label-md text-on-surface mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">info</span>
+                            Upload Guidelines
+                        </h4>
+<ul class="space-y-xs">
+<li class="flex items-start gap-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary mt-1">check_circle</span>
+                                Ensure columns match the provided template.
+                            </li>
+<li class="flex items-start gap-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary mt-1">check_circle</span>
+                                Enrollment Year must be in YYYY format.
+                            </li>
+<li class="flex items-start gap-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary mt-1">check_circle</span>
+                                Duplicate Student IDs will be flagged as errors.
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Right: Status/Recent Activity -->
+<div class="lg:col-span-5 flex flex-col bg-white border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-lowest flex justify-between items-center">
+<h3 class="text-label-md font-label-md text-on-surface">Upload Status</h3>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Real-time</span>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[500px]">
+<!-- Example Processing State -->
+<div class="p-lg border-b border-outline-variant bg-primary-fixed/30 animate-pulse">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<p class="text-label-md font-label-md text-on-surface">Spring_Enrollment_V2.xlsx</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Processing 420 records...</p>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-bold">85%</span>
+</div>
+<div class="w-full bg-outline-variant h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] transition-all duration-500"></div>
+</div>
+</div>
+<!-- Error Items -->
+<div class="p-lg border-b border-outline-variant">
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center text-error flex-shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between">
+<p class="text-label-md font-label-md text-on-surface truncate">Student_Data_Final.csv</p>
+<span class="text-[10px] text-on-surface-variant">2m ago</span>
+</div>
+<p class="text-body-sm text-error mt-xs">Validation Failed: 3 errors found.</p>
+<div class="mt-sm space-y-1">
+<div class="text-[12px] bg-error-container/50 text-on-error-container p-2 rounded border border-error/10">
+                                            Row 14: Invalid Student ID format
+                                        </div>
+<div class="text-[12px] bg-error-container/50 text-on-error-container p-2 rounded border border-error/10">
+                                            Row 22: Email already exists in system
+                                        </div>
+<button class="text-label-sm font-label-sm text-primary mt-sm hover:underline">View All Errors</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Success Item -->
+<div class="p-lg border-b border-outline-variant">
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-secondary flex-shrink-0">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between">
+<p class="text-label-md font-label-md text-on-surface truncate">UG_Students_List.xlsx</p>
+<span class="text-[10px] text-on-surface-variant">1h ago</span>
+</div>
+<p class="text-body-sm text-secondary mt-xs">Success: 128 students enrolled.</p>
+<div class="mt-sm flex gap-sm">
+<button class="text-label-sm font-label-sm text-primary hover:underline">View Logs</button>
+<button class="text-label-sm font-label-sm text-primary hover:underline">Manage Students</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty/Idle state placeholder when no activity -->
+<div class="hidden flex flex-col items-center justify-center py-xxl text-center">
+<span class="material-symbols-outlined text-outline-variant text-[48px] mb-sm">history</span>
+<p class="text-label-md font-label-md text-on-surface-variant">No recent uploads</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Shared Anchor - Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-sm font-label-sm">Students</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</main>
+<script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        // Highlight drop zone when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        // Handle dropped files
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function preventDefaults (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            dropZone.classList.add('drag-over');
+        }
+
+        function unhighlight(e) {
+            dropZone.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                alert(`Preparing to upload: ${file.name}`);
+                // In a real app, this would trigger the upload logic
+            }
+        }
+
+        fileInput.addEventListener('change', function() {
+            handleFiles(this.files);
+        });
+    </script>
+</body></html>

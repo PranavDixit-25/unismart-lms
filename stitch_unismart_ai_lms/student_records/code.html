@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UniSmart | Student Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f9f9ff;
+            color: #151c27;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e5e7eb;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c7c4d8;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0f0069",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "inverse-primary": "#c3c0ff",
+                    "primary": "#3525cd",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#e2e8f8",
+                    "secondary": "#006c49",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#6b00b7",
+                    "inverse-surface": "#2a313d",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary-fixed": "#e2dfff",
+                    "secondary-container": "#6cf8bb",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline": "#777587",
+                    "on-surface-variant": "#464555",
+                    "background": "#f9f9ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-tertiary-container": "#ebd2ff",
+                    "on-surface": "#151c27",
+                    "tertiary-container": "#862dd4",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#151c27",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#2c0051",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container": "#e7eefe",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d3daea",
+                    "surface-tint": "#4d44e3",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-variant": "#dce2f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xxl": "48px",
+                    "gutter": "24px",
+                    "max-width": "1440px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface overflow-x-hidden">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation Drawer -->
+<aside class="hidden md:flex flex-col h-screen sticky top-0 py-lg px-md w-72 bg-surface-container-low border-r border-outline-variant">
+<div class="flex items-center gap-sm mb-xxl px-4">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">UniSmart</span>
+</div>
+<div class="flex items-center gap-md mb-xl px-4 py-3 bg-surface-container-high rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of Dr. Sarah Jenkins, a senior university faculty member with a confident and warm expression. She is wearing professional attire against a soft-focus academic background. The lighting is bright and natural, reflecting a clean and modern academic institutional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM6zLBx4Fa-5AaCIOLEXldoLs4Ngs2PeV-EccfxzCZOsJusnQAzdImQS5pkE_ZXf3ar6NBsz_RIgCWjv4yQwTNy8siUs1EyZqN8Q3Wh-I3s5TFyt6AdBE9Xl_mOz1wHqY4q-dBqgjjGP_IyC14dh3zuRGqNsgStjvEPam5g-vGvXr3r2SLNJjPpOMOFzCKrjTbMrA_hgNTGn6ygNNq7jKZ-QRRFmP6OLrhHWfmGlpb7qZbjwNSmNFY_9jlh4H-Dc3zDCIxIzuc9upk"/>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-label-md font-label-md font-bold truncate">Dr. Sarah Jenkins</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant truncate">Admin Console</span>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">supervisor_account</span>
+<span class="text-label-md font-label-md">Faculty Management</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 transition-all translate-x-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Student Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">event_available</span>
+<span class="text-label-md font-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">psychology</span>
+<span class="text-label-md font-label-md">AI Module</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg border-t border-outline-variant space-y-2">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">notifications</span>
+<span class="text-label-md font-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 flex flex-col min-w-0 bg-background">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface border-b border-outline-variant h-16 flex items-center justify-between px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-md">
+<button class="md:hidden p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface">Student Directory</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:flex items-center px-3 py-1.5 bg-surface-container-low rounded-full text-label-sm text-secondary font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary mr-2"></span>
+                        SYSTEM ACTIVE
+                    </div>
+<button class="p-2 hover:bg-surface-container-low rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop max-w-max-width mx-auto w-full">
+<!-- Filters and Search Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-xl">
+<!-- Search Box -->
+<div class="lg:col-span-6 bg-white rounded-xl border border-outline-variant p-4 flex flex-col justify-center">
+<label class="text-label-sm font-label-sm text-on-surface-variant mb-2">SEARCH REGISTRY</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary text-body-md" placeholder="Search by Student Name or ID (e.g. STU2024...)" type="text"/>
+</div>
+</div>
+<!-- Batch Filter -->
+<div class="lg:col-span-3 bg-white rounded-xl border border-outline-variant p-4">
+<label class="text-label-sm font-label-sm text-on-surface-variant mb-2">BATCH</label>
+<select class="w-full py-3 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary text-body-md cursor-pointer">
+<option>All Batches</option>
+<option>Batch 2021</option>
+<option>Batch 2022</option>
+<option>Batch 2023</option>
+<option>Batch 2024</option>
+</select>
+</div>
+<!-- Year Filter -->
+<div class="lg:col-span-3 bg-white rounded-xl border border-outline-variant p-4">
+<label class="text-label-sm font-label-sm text-on-surface-variant mb-2">ACADEMIC YEAR</label>
+<select class="w-full py-3 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary text-body-md cursor-pointer">
+<option>All Years</option>
+<option>Year 1</option>
+<option>Year 2</option>
+<option>Year 3</option>
+<option>Year 4</option>
+</select>
+</div>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-primary-container text-on-primary-container p-lg rounded-xl flex flex-col">
+<span class="text-label-sm font-label-sm opacity-80 uppercase tracking-wider">Total Enrolled</span>
+<span class="text-headline-md font-headline-md mt-1">1,284</span>
+</div>
+<div class="bg-white border border-outline-variant p-lg rounded-xl flex flex-col">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">At Academic Risk</span>
+<span class="text-headline-md font-headline-md text-error mt-1">42</span>
+</div>
+<div class="bg-white border border-outline-variant p-lg rounded-xl flex flex-col">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">New Registrations</span>
+<span class="text-headline-md font-headline-md text-secondary mt-1">156</span>
+</div>
+<div class="bg-white border border-outline-variant p-lg rounded-xl flex flex-col">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Avg. Attendance</span>
+<span class="text-headline-md font-headline-md text-primary mt-1">94.2%</span>
+</div>
+</div>
+<!-- Student List Table -->
+<div class="bg-white border border-outline-variant rounded-xl overflow-hidden mb-xxl">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant uppercase">Student Profile</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant uppercase">Student ID</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant uppercase">Batch / Year</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant uppercase">Risk Status</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant uppercase">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A portrait of a male university student with a bright, motivated expression, wearing casual college attire. The image is clean and minimalist, with soft cinematic lighting against a blurred modern campus background. The aesthetic is professional and high-quality, fitting a modern SaaS platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDogbWMFOf1qSavMGURuXDL9JMyK8CJXRzf6FvlVZ2wv2bf-hWdxher42NUKgjO2I_b43z6tke6a2Huzv0JQ0lJ6wF-8cxU06GYmUQKz149X7wbcy6fTNZDFIzXmtDFMB5rWJtSklwCf9lthFqXu2jqey-qHZfwY2Kkhjjog_ttOQ7z579i21MGnxKF6oNygM4ESHkWa1UNKbIuKScQuil4N3u-RoncIOrWsJF8jeGxLE4aVsaSXgd7IjNUxxBrYnjRp3PhyQDaPB2c"/>
+</div>
+<div>
+<div class="text-body-md font-bold">Liam Henderson</div>
+<div class="text-body-sm text-on-surface-variant">liam.h@unismart.edu</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="font-mono text-label-md">STU-2024-001</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex flex-col">
+<span class="text-body-md">Batch 2024</span>
+<span class="text-label-sm text-on-surface-variant">Freshman</span>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary/10 text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span> Low
+                                        </span>
+</td>
+<td class="px-lg py-4">
+<button class="p-2 hover:bg-white rounded-full text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close-up portrait of a female university student looking focused and academic. She is wearing a modern sweater and has an approachable yet serious demeanor. The lighting is soft and flattering, highlighting a clean, professional university atmosphere with a white and indigo color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyCr7YavYWobqgNwM6Ms4IJiHDxqZu77Pz5qE9gyo2RpHgGlNl9m6m27y1Q8sUVNS5JXvRkXMqkI-se-5n95qw1l4doSz6cSn27P3OvVLlcPBxUE0J4kv1FD9cXcVWEuAOVxbm1sY6553Dl3ZzBGFbfm4YXkOzyU47MdxUJ2dpI6oCGS3PqSOtMzpctOfBulZp0QNPxXJUVx2Y93XlCEAYhDFFVeoYIISTjmEBJey_2ctIrrYAn9DpoIfDIpFc5R2SXEixzeIcuHqE"/>
+</div>
+<div>
+<div class="text-body-md font-bold">Elena Rodriguez</div>
+<div class="text-body-sm text-on-surface-variant">elena.rod@unismart.edu</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="font-mono text-label-md">STU-2022-482</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex flex-col">
+<span class="text-body-md">Batch 2022</span>
+<span class="text-label-sm text-on-surface-variant">Junior</span>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-error/10 text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-1.5"></span> High Risk
+                                        </span>
+</td>
+<td class="px-lg py-4">
+<button class="p-2 hover:bg-white rounded-full text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A studio portrait of a male student with a calm and confident expression. He is dressed in a professional blue polo shirt. The background is a solid light gray, ensuring all focus is on the student. The lighting is high-key and soft, fitting a modern administrative dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAihMQOSQDeedhETIlAK7I-gPfxo9aNyTvrKJLN8apZwEMkp0JAshILHVYmT74ANtz9Wlmk0TrxTjic92zfHz4aNYB3WBjPHC_Sy83e0bU7rMoHYOVNSNkJ8QvenNqnuasYLLJNdDvSlwHqdv7yN2DelbOj8CjuaFBFiuCKIig2IHCys3tR13tX4jrqEIVsiWOLZQ1HbC1UEfUztfr02pOFpyX2hXbMTTNk1kKFTzI3o5t5GMPVwxB7eicFb47l0W0940PZT07U5dwr"/>
+</div>
+<div>
+<div class="text-body-md font-bold">Marcus Thorne</div>
+<div class="text-body-sm text-on-surface-variant">m.thorne@unismart.edu</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="font-mono text-label-md">STU-2023-115</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex flex-col">
+<span class="text-body-md">Batch 2023</span>
+<span class="text-label-sm text-on-surface-variant">Sophomore</span>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-container/20 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-1.5"></span> Moderate
+                                        </span>
+</td>
+<td class="px-lg py-4">
+<button class="p-2 hover:bg-white rounded-full text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-4">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A bright and vibrant portrait of a female student in a library setting, with soft books in the background. She is smiling naturally, wearing a simple white top. The image has a clean, airy, and high-quality feel that aligns with a sophisticated education management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6aXSmz42nj3GO2VLjAjjVgDXV07MlMq-PiYGsqRf0Ir8WKHFpRRjG3LZwBUSPxeZdV6bNpsGoZecedeSvUPIXkfQdosg6LAcqcA_OV242yBzumcpX26Fl3aHVqXWYiTtadTENf0tq-Y3R3idDkOscPcbFjDFI7T1OGe6-vGv6R-X0s_O9dJ03_Ug2LSPnjRME_KNS64DPfdsw55nCKz7MtQa-tDwJCCxJXvKB0NC9ni22x0Cq-cmbhjhZ4X9bhWNM_nmWHYL4-BwE"/>
+</div>
+<div>
+<div class="text-body-md font-bold">Sophie Bennett</div>
+<div class="text-body-sm text-on-surface-variant">s.bennett@unismart.edu</div>
+</div>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="font-mono text-label-md">STU-2021-992</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex flex-col">
+<span class="text-body-md">Batch 2021</span>
+<span class="text-label-sm text-on-surface-variant">Senior</span>
+</div>
+</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary/10 text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-1.5"></span> Low
+                                        </span>
+</td>
+<td class="px-lg py-4">
+<button class="p-2 hover:bg-white rounded-full text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-lg bg-surface border-t border-outline-variant flex items-center justify-between">
+<span class="text-body-sm text-on-surface-variant">Showing 4 of 1,284 students</span>
+<div class="flex items-center gap-base">
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center">
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-low font-medium">2</button>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-low font-medium">3</button>
+<span class="px-2">...</span>
+<button class="w-10 h-10 rounded-lg hover:bg-surface-container-low font-medium">32</button>
+</div>
+<button class="p-2 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">calendar_today</span>
+<span class="text-label-sm font-label-sm">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">analytics</span>
+<span class="text-label-sm font-label-sm">AI Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button - Add Student -->
+<button class="fixed right-6 bottom-20 md:bottom-10 z-50 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<script>
+        // Simple search interactivity
+        const searchInput = document.querySelector('input[type="text"]');
+        const rows = document.querySelectorAll('tbody tr');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if(text.includes(term)) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Hover effects for rows
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.boxShadow = 'inset 4px 0 0 0 #3525cd';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Attendance Report Export | UniSmart</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0f0069",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "inverse-primary": "#c3c0ff",
+                    "primary": "#3525cd",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#e2e8f8",
+                    "secondary": "#006c49",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#6b00b7",
+                    "inverse-surface": "#2a313d",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary-fixed": "#e2dfff",
+                    "secondary-container": "#6cf8bb",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline": "#777587",
+                    "on-surface-variant": "#464555",
+                    "background": "#f9f9ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-tertiary-container": "#ebd2ff",
+                    "on-surface": "#151c27",
+                    "tertiary-container": "#862dd4",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#151c27",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#2c0051",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container": "#e7eefe",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d3daea",
+                    "surface-tint": "#4d44e3",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-variant": "#dce2f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xxl": "48px",
+                    "gutter": "24px",
+                    "max-width": "1440px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-md-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9ff;
+            color: #151c27;
+            font-family: 'Inter', sans-serif;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #e5e7eb;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen">
+<div class="flex flex-row min-h-screen relative">
+<!-- NavigationDrawer (Shared Component) -->
+<aside class="hidden md:flex flex-col h-screen sticky top-0 py-lg px-md w-72 bg-surface-container-low border-r border-outline-variant">
+<div class="flex items-center gap-md mb-xxl px-4">
+<span class="material-symbols-outlined text-primary text-headline-md" data-icon="school">school</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">UniSmart</span>
+</div>
+<div class="flex flex-col gap-xs mb-xxl">
+<div class="flex items-center gap-md bg-surface-container-high text-on-surface-variant px-4 py-3 rounded-lg">
+<img alt="SJ" class="w-10 h-10 rounded-full border-2 border-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhh1wvCejNwCLTreCcaHS4Nc5ZeOxcbWatX3JoOADEf9ciNoRfvaRreSg92IzwmuuuE6gjmmUZN094VNW-lfp0N9f3YL2g7jBNmhyge7bR6sejDs9edIKKNxz7f_dUTuean0fztikObWmjehZ_WAYb3a02pEv3oilN1Wutw8Y8qWrRJAUqacRGgA70rsvsMtX7oYyiD-tItEq9eme-SKQ-dJtYw4tquxnTxvxW6bt2KJ_PSjL7sa7U1z_5m0OeB_W9RHv3nEFd7HsN"/>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Dr. Sarah Jenkins</p>
+<p class="text-label-sm font-label-sm text-outline">Senior Faculty, CS Dept</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="supervisor_account">supervisor_account</span>
+<span class="text-label-md font-label-md">Faculty Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-label-md font-label-md">Student Management</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="text-label-md font-label-md">AI Module</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="text-label-md font-label-md">Notifications</span>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 w-full flex flex-col pb-20 md:pb-0">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface border-b border-outline-variant h-16 sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto h-full">
+<div class="flex items-center gap-md md:hidden">
+<span class="material-symbols-outlined text-primary" data-icon="school">school</span>
+<h1 class="text-headline-md-mobile font-bold text-primary">UniSmart</h1>
+</div>
+<div class="hidden md:block">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Attendance Report Export</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant md:hidden">
+<img alt="SJ" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_7DrXN5cJz2l-rbzmqEHXXAcdBw9PkUvaTrlIF1DIK-F4DBQZH0104J9IaF8-8OlR92yJDDs72ihjJGJwu1Xf8c5xJgnT5Jy2NMH1C0YTOIRL6ItFtSKgbshQMF8pI_av8OxCjvMAgWkKHal0AcQkyTr13icZgZvHI6Jm4ttwsjHElL7Y09OdJcnXak51hbWJJmnu8ybeg3FagjrDoFoPTnml0RKVBwRcXuWzhX5K5GeAdhXpOpMUOint7DDM76MZil4F0refHFXG"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-max-width mx-auto w-full">
+<!-- Summary Section - Bento Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xxl">
+<!-- Overall Attendance Rate Card -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col md:flex-row items-center gap-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]" data-icon="donut_large">donut_large</span>
+</div>
+<div class="flex-1">
+<h3 class="text-label-md font-label-md text-on-surface-variant mb-base">Overall Attendance Rate</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-xl font-headline-xl text-primary">92.4%</span>
+<span class="text-body-sm font-body-sm text-secondary flex items-center">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span> 1.2% vs last month
+                                </span>
+</div>
+<p class="text-body-sm font-body-sm text-outline mt-2">Aggregate across all departments for Academic Year 2023-24</p>
+</div>
+<div class="w-full md:w-48 h-2 bg-surface-container rounded-full overflow-hidden mt-md md:mt-0">
+<div class="bg-primary h-full rounded-full" style="width: 92.4%;"></div>
+</div>
+</div>
+<!-- Most Absences Card -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+<h3 class="text-label-md font-label-md text-on-surface-variant mb-md">Most Absences Alert</h3>
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-full bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-error-container" data-icon="warning">warning</span>
+</div>
+<div>
+<p class="text-headline-sm font-headline-sm text-on-surface">18 Students</p>
+<p class="text-body-sm font-body-sm text-outline">Below 75% threshold</p>
+</div>
+</div>
+<button class="w-full py-2 px-4 text-label-md font-label-md text-primary bg-primary-fixed hover:bg-primary-fixed-dim rounded-lg transition-colors">
+                            View Detailed List
+                        </button>
+</div>
+</div>
+<!-- Export Controls Canvas -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-lg">
+<div class="flex flex-col gap-xl">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" data-icon="settings_input_component">settings_input_component</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Report Configuration</h2>
+</div>
+<!-- Configuration Forms -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Date Range Picker -->
+<div class="flex flex-col gap-base">
+<label class="text-label-md font-label-md text-on-surface-variant">Date Range</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-lowest border border-outline rounded-lg px-md py-3 text-body-md focus:border-primary-container focus:ring-2 focus:ring-primary-container outline-none transition-all" placeholder="Jan 01, 2024 - May 30, 2024" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline group-focus-within:text-primary" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="flex gap-2">
+<button class="text-label-sm font-label-sm px-3 py-1 rounded-full border border-outline-variant hover:bg-surface-container-high text-on-surface-variant">Last 7 Days</button>
+<button class="text-label-sm font-label-sm px-3 py-1 rounded-full border border-outline-variant hover:bg-surface-container-high text-on-surface-variant">Current Semester</button>
+</div>
+</div>
+<!-- Department Selector -->
+<div class="flex flex-col gap-base">
+<label class="text-label-md font-label-md text-on-surface-variant">Department</label>
+<select class="w-full bg-surface-container-lowest border border-outline rounded-lg px-md py-3 text-body-md focus:border-primary-container focus:ring-2 focus:ring-primary-container outline-none appearance-none cursor-pointer">
+<option>Computer Science &amp; Engineering</option>
+<option>Electronics &amp; Communication</option>
+<option>Mechanical Engineering</option>
+<option>Department of Mathematics</option>
+</select>
+</div>
+<!-- Batch Multi-Select -->
+<div class="flex flex-col gap-base">
+<label class="text-label-md font-label-md text-on-surface-variant">Select Batches</label>
+<div class="flex flex-wrap gap-2 p-3 border border-outline rounded-lg bg-surface-container-lowest min-h-[50px]">
+<div class="flex items-center gap-1 px-3 py-1 bg-primary-fixed text-on-primary-fixed rounded-full text-label-sm">
+                                        2021-25 <span class="material-symbols-outlined text-xs cursor-pointer" data-icon="close">close</span>
+</div>
+<div class="flex items-center gap-1 px-3 py-1 bg-primary-fixed text-on-primary-fixed rounded-full text-label-sm">
+                                        2022-26 <span class="material-symbols-outlined text-xs cursor-pointer" data-icon="close">close</span>
+</div>
+<button class="text-label-sm text-outline hover:text-primary flex items-center gap-1 px-2">
+<span class="material-symbols-outlined text-xs" data-icon="add">add</span> Add Batch
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Data Visualization Preview -->
+<div class="mt-lg border-t border-outline-variant pt-lg">
+<h4 class="text-label-md font-label-md text-on-surface-variant mb-lg">Visual Representation (Included in Report)</h4>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter h-48">
+<div class="col-span-3 bg-surface-container rounded-xl flex items-end p-md gap-4 overflow-hidden group">
+<!-- Simple Bars Visualization -->
+<div class="flex-1 bg-primary group-hover:opacity-80 transition-all rounded-t-lg" style="height: 85%;"></div>
+<div class="flex-1 bg-primary-container group-hover:opacity-80 transition-all rounded-t-lg" style="height: 60%;"></div>
+<div class="flex-1 bg-primary group-hover:opacity-80 transition-all rounded-t-lg" style="height: 75%;"></div>
+<div class="flex-1 bg-primary-container group-hover:opacity-80 transition-all rounded-t-lg" style="height: 90%;"></div>
+<div class="flex-1 bg-primary group-hover:opacity-80 transition-all rounded-t-lg" style="height: 45%;"></div>
+<div class="flex-1 bg-primary-container group-hover:opacity-80 transition-all rounded-t-lg" style="height: 70%;"></div>
+<div class="flex-1 bg-primary group-hover:opacity-80 transition-all rounded-t-lg" style="height: 80%;"></div>
+</div>
+<div class="col-span-1 border border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-md">
+<span class="material-symbols-outlined text-outline mb-2" data-icon="pie_chart">pie_chart</span>
+<p class="text-label-sm font-label-sm text-outline text-center">Batch-wise Distribution Included</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col md:flex-row items-center justify-end gap-md mt-xl pt-xl border-t border-outline-variant">
+<div class="flex items-center gap-2 mr-auto text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user">verified_user</span>
+<span>Report will include 1,248 student records</span>
+</div>
+<button class="w-full md:w-auto px-xl py-3 border border-outline text-on-surface-variant hover:bg-surface-container-high rounded-xl text-label-md font-label-md flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                                Export Excel
+                            </button>
+<button class="w-full md:w-auto px-xl py-3 bg-primary text-on-primary hover:opacity-90 active:scale-95 duration-200 rounded-xl text-label-md font-label-md flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                                Generate PDF
+                            </button>
+</div>
+</div>
+</div>
+<!-- Previous Reports Table -->
+<div class="mt-xxl">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Recent Exports</h3>
+<a class="text-label-md font-label-md text-primary hover:underline" href="#">View All Exports</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container border-b border-outline-variant">
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant">REPORT NAME</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant">DATE GENERATED</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant">FORMAT</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant">STATUS</th>
+<th class="px-lg py-4 text-label-sm font-label-sm text-on-surface-variant text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-4 text-body-md text-on-surface font-medium">Monthly_CS_Attendance_May24</td>
+<td class="px-lg py-4 text-body-sm text-on-surface-variant">May 24, 2024 • 04:30 PM</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-red-50 text-red-700 rounded text-xs font-bold border border-red-100 uppercase">PDF</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-body-sm text-on-surface-variant">Completed</span>
+</div>
+</td>
+<td class="px-lg py-4 text-right">
+<button class="p-2 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-4 text-body-md text-on-surface font-medium">EndSemester_Batch_2021_Overall</td>
+<td class="px-lg py-4 text-body-sm text-on-surface-variant">May 20, 2024 • 11:15 AM</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-green-50 text-green-700 rounded text-xs font-bold border border-green-100 uppercase">XLSX</span>
+</td>
+<td class="px-lg py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-body-sm text-on-surface-variant">Completed</span>
+</div>
+</td>
+<td class="px-lg py-4 text-right">
+<button class="p-2 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-sm font-label-sm">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-label-sm font-label-sm">AI Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</div>
+<!-- Interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Light/Dark mode simulation can be added here
+            // This is just to demonstrate micro-interactions
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => {
+                    btn.style.transform = 'scale(0.98)';
+                });
+                btn.addEventListener('mouseup', () => {
+                    btn.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body></html>

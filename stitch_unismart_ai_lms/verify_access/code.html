@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UniSmart OTP Verification</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#0f0069",
+                        "outline-variant": "#c7c4d8",
+                        "primary-container": "#4f46e5",
+                        "inverse-primary": "#c3c0ff",
+                        "primary": "#3525cd",
+                        "on-tertiary-fixed-variant": "#6900b3",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface-container-high": "#e2e8f8",
+                        "secondary": "#006c49",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#6b00b7",
+                        "inverse-surface": "#2a313d",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-fixed": "#e2dfff",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "outline": "#777587",
+                        "on-surface-variant": "#464555",
+                        "background": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "on-tertiary-container": "#ebd2ff",
+                        "on-surface": "#151c27",
+                        "tertiary-container": "#862dd4",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-fixed": "#f0dbff",
+                        "on-primary": "#ffffff",
+                        "on-background": "#151c27",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#00714d",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-fixed": "#2c0051",
+                        "surface-container-highest": "#dce2f3",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container": "#e7eefe",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d3daea",
+                        "surface-tint": "#4d44e3",
+                        "on-primary-container": "#dad7ff",
+                        "surface-container-low": "#f0f3ff",
+                        "surface-variant": "#dce2f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "md": "16px",
+                        "xxl": "48px",
+                        "gutter": "24px",
+                        "max-width": "1440px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Manrope"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "headline-md-mobile": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .otp-input:focus {
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md overflow-x-hidden">
+<!-- Navigation Shell Suppressed as per "Linear/Transactional" rule in Shell Visibility Logic -->
+<main class="flex-grow flex items-center justify-center px-margin-mobile md:px-margin-desktop relative">
+<!-- Abstract Background Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-1/4 -right-24 w-80 h-80 bg-secondary/5 rounded-full blur-3xl floating-element"></div>
+</div>
+<div class="w-full max-w-[480px] z-10">
+<!-- Branding Header -->
+<div class="flex flex-col items-center mb-xl text-center">
+<div class="w-16 h-16 bg-primary-container rounded-xl flex items-center justify-center mb-md shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-[32px]">school</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-xs">UniSmart</h1>
+<p class="font-label-md text-label-md text-outline tracking-wider">ACADEMIC EXCELLENCE</p>
+</div>
+<!-- Verification Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg md:p-xl shadow-sm">
+<div class="mb-xl text-center">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-sm">Verify your identity</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        We've sent a code to your university email. Please enter the 6-digit code below to continue.
+                    </p>
+</div>
+<!-- OTP Input Fields -->
+<form class="space-y-xl" id="otp-form">
+<div class="flex justify-between gap-2 md:gap-xs" id="otp-container">
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-headline-md font-headline-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-0 focus:bg-white transition-all outline-none" data-index="0" maxlength="1" required="" type="text"/>
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-headline-md font-headline-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-0 focus:bg-white transition-all outline-none" data-index="1" maxlength="1" required="" type="text"/>
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-headline-md font-headline-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-0 focus:bg-white transition-all outline-none" data-index="2" maxlength="1" required="" type="text"/>
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-headline-md font-headline-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-0 focus:bg-white transition-all outline-none" data-index="3" maxlength="1" required="" type="text"/>
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-headline-md font-headline-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-0 focus:bg-white transition-all outline-none" data-index="4" maxlength="1" required="" type="text"/>
+<input class="otp-input w-12 h-14 md:w-14 md:h-16 text-center text-headline-md font-headline-md bg-surface-container-low border border-outline-variant rounded-lg focus:border-primary focus:ring-0 focus:bg-white transition-all outline-none" data-index="5" maxlength="1" required="" type="text"/>
+</div>
+<button class="w-full h-12 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-sm" type="submit">
+                        Verify &amp; Continue
+                        <span class="material-symbols-outlined text-body-md">arrow_forward</span>
+</button>
+</form>
+<div class="mt-xl flex flex-col items-center gap-sm">
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs" id="resend-timer">
+<span class="material-symbols-outlined text-body-sm">schedule</span>
+                        Resend code in <span class="font-bold text-primary" id="timer-count">00:59</span>
+</div>
+<button class="hidden font-label-md text-label-md text-primary hover:text-primary-container transition-colors disabled:text-outline" disabled="" id="resend-btn">
+                        Resend OTP
+                    </button>
+<a class="mt-md font-body-sm text-body-sm text-outline hover:text-on-surface transition-colors flex items-center gap-xs" href="#">
+<span class="material-symbols-outlined text-body-sm">help_outline</span>
+                        Having trouble? Contact support
+                    </a>
+</div>
+</div>
+<!-- Trust Badges -->
+<div class="mt-xl flex justify-center items-center gap-lg opacity-60">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">lock</span>
+<span class="font-label-sm text-label-sm">Secure 256-bit SSL</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="font-label-sm text-label-sm">Privacy Protected</span>
+</div>
+</div>
+</div>
+</main>
+<footer class="py-lg px-margin-mobile text-center">
+<p class="font-label-sm text-label-sm text-outline">© 2024 UniSmart Academic Platform. All rights reserved.</p>
+</footer>
+<script>
+        // OTP Auto-focus Logic
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasteData = e.clipboardData.getData('text').slice(0, 6).split('');
+                pasteData.forEach((char, i) => {
+                    if (inputs[i]) {
+                        inputs[i].value = char;
+                    }
+                });
+                if (pasteData.length > 0) {
+                    inputs[Math.min(pasteData.length, inputs.length - 1)].focus();
+                }
+            });
+        });
+
+        // Resend Timer Logic
+        let timeLeft = 59;
+        const timerElement = document.getElementById('timer-count');
+        const timerContainer = document.getElementById('resend-timer');
+        const resendBtn = document.getElementById('resend-btn');
+
+        const timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerContainer.classList.add('hidden');
+                resendBtn.classList.remove('hidden');
+                resendBtn.disabled = false;
+            } else {
+                const seconds = timeLeft < 10 ? `0${timeLeft}` : timeLeft;
+                timerElement.textContent = `00:${seconds}`;
+                timeLeft--;
+            }
+        }, 1000);
+
+        // Form Submission Interaction
+        document.getElementById('otp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const button = e.target.querySelector('button');
+            const originalContent = button.innerHTML;
+            
+            button.disabled = true;
+            button.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Verifying...
+            `;
+
+            setTimeout(() => {
+                button.innerHTML = originalContent;
+                button.disabled = false;
+                // Add success or error feedback logic here
+                alert('Verification successful! Redirecting to dashboard...');
+            }, 1500);
+        });
+
+        // Resend Button Click
+        resendBtn.addEventListener('click', () => {
+            alert('A new code has been sent to your email.');
+            location.reload(); // Simple reset for demo purposes
+        });
+    </script>
+</body></html>

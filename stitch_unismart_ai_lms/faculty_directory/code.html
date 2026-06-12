@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Management - UniSmart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0f0069",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "inverse-primary": "#c3c0ff",
+                    "primary": "#3525cd",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#e2e8f8",
+                    "secondary": "#006c49",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#6b00b7",
+                    "inverse-surface": "#2a313d",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary-fixed": "#e2dfff",
+                    "secondary-container": "#6cf8bb",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline": "#777587",
+                    "on-surface-variant": "#464555",
+                    "background": "#f9f9ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-tertiary-container": "#ebd2ff",
+                    "on-surface": "#151c27",
+                    "tertiary-container": "#862dd4",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#151c27",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#2c0051",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container": "#e7eefe",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d3daea",
+                    "surface-tint": "#4d44e3",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-variant": "#dce2f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xxl": "48px",
+                    "gutter": "24px",
+                    "max-width": "1440px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-md-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .active-tab { transition: all 0.2s ease-in-out; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<div class="flex min-h-screen">
+<!-- NavigationDrawer (The Anchor) -->
+<aside class="hidden md:flex flex-col h-screen sticky top-0 py-lg px-md w-72 bg-surface-container-low border-r border-outline-variant">
+<div class="mb-xxl px-4">
+<div class="flex items-center gap-2 mb-lg">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">UniSmart</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Dr. Sarah Jenkins" data-alt="A professional headshot of a female university faculty member in her late 40s. She is smiling warmly, wearing academic professional attire and glasses, set against a soft-focus library background. The lighting is natural and sophisticated, conveying a sense of authoritative expertise and approachability in a modern light-mode educational setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmiiysAuyERU2NQVGgj6rbW6MbmULrRKA9YU2XLBUDThL-CbX6FfbKdNg0VJb7Pzs5be0Bcxhjf0cPQpb13LwUeWtNLB_DAGAnpqfF7buuQNdcCJ-i5Z_BFipSEWM5g65Jso5aCOkTEwdkBcud6se6HiS3MxgHYBvKjDy3VuI_8NxMXaKmAWWDDWE7HNbcodLxbBDpKaM1KOvuNmel880FuxUWtNqsaH0atsXSWQZbJOH6FpEEP4UgVm_A1gQQfXAfO-KVgvejLJEB"/>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Dr. Sarah Jenkins</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Senior Faculty, CS Dept</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-base">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">supervisor_account</span>
+<span class="text-label-md font-label-md">Faculty Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Student Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-label-md font-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-md font-label-md">AI Module</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<div class="mt-auto pt-lg">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-40 border-b border-outline-variant">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-max-width mx-auto h-16">
+<div class="md:hidden flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">school</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">UniSmart</span>
+</div>
+<h1 class="hidden md:block text-headline-sm font-headline-sm text-on-surface">Faculty Management</h1>
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="md:hidden p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop max-w-max-width mx-auto w-full">
+<!-- Search & Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-lg mb-xxl">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="col-span-1 md:col-span-2">
+<label class="text-label-md font-label-md text-on-surface-variant block mb-base">Search Faculty</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Search by name, email or ID..." type="text"/>
+</div>
+</div>
+<div class="col-span-1">
+<label class="text-label-md font-label-md text-on-surface-variant block mb-base">Department</label>
+<select class="w-full px-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-all">
+<option>All Departments</option>
+<option>Computer Science</option>
+<option>Mathematics</option>
+<option>Physics</option>
+<option>Architecture</option>
+</select>
+</div>
+</div>
+<button class="hidden md:flex items-center gap-2 bg-primary text-on-primary px-lg py-3 rounded-lg font-label-md hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+                        Add New Faculty
+                    </button>
+</div>
+<!-- Faculty Bento Grid / List -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-lg">
+<!-- Faculty Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-[0px_4px_12px_rgba(0,0,0,0.05)] transition-shadow group relative">
+<div class="flex justify-between items-start mb-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-variant">
+<img alt="Prof. Alan Miller" data-alt="A portrait of a male professor in his early 50s, wearing a charcoal blazer over a crisp white shirt. He has a thoughtful expression, standing in front of a modern architectural university building with large glass windows. The lighting is bright and professional, emphasizing a clean, academic, and modern design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR3sIOK8TlRz9Caw-jie-nsxkB88KnYrhK9Dx-YsZ9nmYRpK7Qn3z08XiwgCXXtiE7y9rD-tprlJFzI8Z6fZqtFxMfqjOvSn5mwM7OmF-9eZdCR5F2_VayY38i2LtmdQSfsptGdf5vmXM7SiUjkZEu3R289UpVe3h8W6VCeeZiwx-waEdfcV3zSgCfC81WJV47dMkh9UdxXpWXLIzA5_uM_ef858AE5KZB6EVxtTj3IxDr9c1YdNZxx2C7TbswwsVN36S6Qr4w9xoU"/>
+</div>
+<span class="bg-secondary/10 text-secondary text-label-sm font-label-sm px-2 py-1 rounded-full">Active</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Prof. Alan Miller</h3>
+<p class="text-body-sm font-body-sm text-primary font-semibold mb-xs">Head of Department</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-lg">Computer Science</p>
+<div class="flex items-center justify-between pt-md border-t border-outline-variant">
+<div class="flex -space-x-2">
+<span class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-[10px] font-bold border-2 border-surface">CS</span>
+<span class="w-8 h-8 rounded-full bg-tertiary-container/20 flex items-center justify-center text-[10px] font-bold border-2 border-surface">AI</span>
+</div>
+<button class="text-primary hover:underline font-label-md">View Profile</button>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-2 text-on-surface-variant transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Faculty Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-[0px_4px_12px_rgba(0,0,0,0.05)] transition-shadow group relative">
+<div class="flex justify-between items-start mb-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-variant">
+<img alt="Dr. Lisa Chen" data-alt="A professional photograph of an Asian female professor in her late 30s. She is smiling confidently, dressed in a professional navy blouse, seated in a high-tech university laboratory with soft background bokeh of digital equipment. The atmosphere is intellectual and contemporary, reflecting high-performance academic environments." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXzkQSFS4lPPQ4AUkFO7aviiPSaCX8nq3gK_qLx8pBTKtrukXa1AIdVF_BEcf2VsEYp2MEgD7fiBeg0CE9cCEW3mANlZPd4MtRdUfvD6jBDWJ04uzeyBugbQiMxWDS5A8irM08BM7125SCO1uNczrCsqd9v_nFRLqaNWHUngsxKI25sGtk7BmgklR7fjbVgvYEGqeqzqkRYFunEdTcSB6ecp9DdoRO6O0l_V4vuq9huDTNN2NE1sVE1z5xWTkCOU0FrqhCghj7fNDU"/>
+</div>
+<span class="bg-error/10 text-error text-label-sm font-label-sm px-2 py-1 rounded-full">On Leave</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Dr. Lisa Chen</h3>
+<p class="text-body-sm font-body-sm text-primary font-semibold mb-xs">Associate Professor</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-lg">Mathematics</p>
+<div class="flex items-center justify-between pt-md border-t border-outline-variant">
+<div class="flex -space-x-2">
+<span class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-[10px] font-bold border-2 border-surface">MA</span>
+</div>
+<button class="text-primary hover:underline font-label-md">View Profile</button>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-2 text-on-surface-variant transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Faculty Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-[0px_4px_12px_rgba(0,0,0,0.05)] transition-shadow group relative">
+<div class="flex justify-between items-start mb-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-variant">
+<img alt="Dr. Robert Kappel" data-alt="A close-up professional headshot of a middle-aged male faculty member with a friendly smile. He is wearing a tweed blazer and a light blue shirt, set against a classic university hallway with wooden panels and warm, soft lighting. The style is authoritative yet approachable, merging traditional academia with modern professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPRRKm24Fcu4_hwSQYv_Q_dp8li6bR4K3DXy9f05kLMsE31DYRKOqKdE4WifQGqdoE74gU4vlh5JMCYbsd3n0jA84Rp7zN4zxEUk7iUc7rLPSjxc5-OE0PLRQkGOZ-gtQ2gZW3lxa8-c8aUa7xE1abFoAJ-k2zPIg5mu5AorpjQWk1uA1FpTFZQ9vZOi-TS6pKEQFXXNEKvF3cZBQPUypjqpziZiBN14zO2tF4jgymcWkRnTo0lT6CGIV-gji1MEU3OVlxNVaD2WiF"/>
+</div>
+<span class="bg-secondary/10 text-secondary text-label-sm font-label-sm px-2 py-1 rounded-full">Active</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Dr. Robert Kappel</h3>
+<p class="text-body-sm font-body-sm text-primary font-semibold mb-xs">Senior Lecturer</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-lg">Physics</p>
+<div class="flex items-center justify-between pt-md border-t border-outline-variant">
+<div class="flex -space-x-2">
+<span class="w-8 h-8 rounded-full bg-tertiary-container/20 flex items-center justify-center text-[10px] font-bold border-2 border-surface">PH</span>
+<span class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-[10px] font-bold border-2 border-surface">QU</span>
+</div>
+<button class="text-primary hover:underline font-label-md">View Profile</button>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-2 text-on-surface-variant transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Faculty Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl hover:shadow-[0px_4px_12px_rgba(0,0,0,0.05)] transition-shadow group relative">
+<div class="flex justify-between items-start mb-md">
+<div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-variant">
+<img alt="Sarah Williams" data-alt="A portrait of a young female architecture faculty member in her early 30s. She is dressed in creative professional attire, holding a digital tablet, standing before a wall of architectural blueprints and models. The lighting is clean and daylight-filled, reinforcing a sense of modern productivity and professional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkOR1W6OPvJqFuNAz4Vce-OA1ZUBo-Zxq8t4Ga2eId_SlBfJQ6uC-iqaJl3ljMhy4qd6hHqpbXn05ZcbeLjJFYoy4ALCVL4g2LuiGkAcmE5SAX0TiE_cheNIwT50wCi4KRM_nPRiWDiITr9x2dhQ6L97i_VSGRu6c4brd8TP8VOZoyy1tjqUVwTjljWmuzYFts4l_JF-HLsYyqBm1XIMMRA1zHXdZrWRi_VX1gbOsreGk9G9h3t5c0Pjj9C--kNwiGk5pHyXUuxHNE"/>
+</div>
+<span class="bg-secondary/10 text-secondary text-label-sm font-label-sm px-2 py-1 rounded-full">Active</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-xs">Sarah Williams</h3>
+<p class="text-body-sm font-body-sm text-primary font-semibold mb-xs">Assistant Professor</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-lg">Architecture</p>
+<div class="flex items-center justify-between pt-md border-t border-outline-variant">
+<div class="flex -space-x-2">
+<span class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-[10px] font-bold border-2 border-surface">AR</span>
+</div>
+<button class="text-primary hover:underline font-label-md">View Profile</button>
+</div>
+<button class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-2 text-on-surface-variant transition-opacity">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Empty State Simulation (hidden) -->
+<div class="hidden flex-col items-center justify-center py-xxl text-center" id="no-results">
+<span class="material-symbols-outlined text-outline-variant text-6xl mb-md">person_off</span>
+<h4 class="text-headline-sm font-headline-sm text-on-surface">No faculty found</h4>
+<p class="text-body-md font-body-md text-on-surface-variant">Try adjusting your search or filters to find what you're looking for.</p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Mobile Only) -->
+<button class="md:hidden fixed right-margin-mobile bottom-24 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-2xl">person_add</span>
+</button>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-sm font-label-sm">AI Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+</nav>
+</div>
+<script>
+        // Simple search interactivity
+        const searchInput = document.querySelector('input[type="text"]');
+        const cards = document.querySelectorAll('.grid > div');
+        const noResults = document.getElementById('no-results');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const name = card.querySelector('h3').textContent.toLowerCase();
+                const dept = card.querySelector('p:nth-of-type(2)').textContent.toLowerCase();
+                
+                if (name.includes(term) || dept.includes(term)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.classList.remove('hidden');
+                noResults.classList.add('flex');
+            } else {
+                noResults.classList.add('hidden');
+                noResults.classList.remove('flex');
+            }
+        });
+
+        // Dropdown simulation
+        const select = document.querySelector('select');
+        select.addEventListener('change', (e) => {
+            const dept = e.target.value;
+            cards.forEach(card => {
+                const cardDept = card.querySelector('p:nth-of-type(2)').textContent;
+                if (dept === 'All Departments' || cardDept === dept) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body></html>

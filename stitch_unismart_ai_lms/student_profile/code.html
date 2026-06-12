@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Detail View - UniSmart</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-primary-fixed": "#0f0069",
+                  "outline-variant": "#c7c4d8",
+                  "primary-container": "#4f46e5",
+                  "inverse-primary": "#c3c0ff",
+                  "primary": "#3525cd",
+                  "on-tertiary-fixed-variant": "#6900b3",
+                  "on-primary-fixed-variant": "#3323cc",
+                  "secondary-fixed-dim": "#4edea3",
+                  "surface-container-high": "#e2e8f8",
+                  "secondary": "#006c49",
+                  "inverse-on-surface": "#ebf1ff",
+                  "surface-container-lowest": "#ffffff",
+                  "tertiary": "#6b00b7",
+                  "inverse-surface": "#2a313d",
+                  "on-secondary-fixed-variant": "#005236",
+                  "primary-fixed": "#e2dfff",
+                  "secondary-container": "#6cf8bb",
+                  "primary-fixed-dim": "#c3c0ff",
+                  "outline": "#777587",
+                  "on-surface-variant": "#464555",
+                  "background": "#f9f9ff",
+                  "on-error": "#ffffff",
+                  "tertiary-fixed-dim": "#ddb7ff",
+                  "on-tertiary-container": "#ebd2ff",
+                  "on-surface": "#151c27",
+                  "tertiary-container": "#862dd4",
+                  "on-secondary-fixed": "#002113",
+                  "tertiary-fixed": "#f0dbff",
+                  "on-primary": "#ffffff",
+                  "on-background": "#151c27",
+                  "error-container": "#ffdad6",
+                  "error": "#ba1a1a",
+                  "on-secondary-container": "#00714d",
+                  "on-error-container": "#93000a",
+                  "on-tertiary": "#ffffff",
+                  "surface-bright": "#f9f9ff",
+                  "surface": "#f9f9ff",
+                  "on-tertiary-fixed": "#2c0051",
+                  "surface-container-highest": "#dce2f3",
+                  "secondary-fixed": "#6ffbbe",
+                  "surface-container": "#e7eefe",
+                  "on-secondary": "#ffffff",
+                  "surface-dim": "#d3daea",
+                  "surface-tint": "#4d44e3",
+                  "on-primary-container": "#dad7ff",
+                  "surface-container-low": "#f0f3ff",
+                  "surface-variant": "#dce2f3"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "lg": "24px",
+                  "margin-mobile": "16px",
+                  "md": "16px",
+                  "xxl": "48px",
+                  "gutter": "24px",
+                  "max-width": "1440px",
+                  "xl": "32px",
+                  "sm": "12px",
+                  "base": "8px",
+                  "xs": "4px",
+                  "margin-desktop": "32px"
+          },
+          "fontFamily": {
+                  "body-sm": ["Inter"],
+                  "headline-xl": ["Manrope"],
+                  "label-md": ["Inter"],
+                  "headline-lg": ["Manrope"],
+                  "headline-lg-mobile": ["Manrope"],
+                  "headline-md": ["Manrope"],
+                  "headline-md-mobile": ["Manrope"],
+                  "body-md": ["Inter"],
+                  "headline-sm": ["Manrope"],
+                  "body-lg": ["Inter"],
+                  "label-sm": ["Inter"]
+          },
+          "fontSize": {
+                  "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "headline-md-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #f9f9ff;
+      color: #151c27;
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .active-tab-indicator {
+      view-transition-name: active-tab;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid #e5e7eb;
+    }
+    .attendance-bar {
+      transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen">
+<div class="flex flex-col md:flex-row min-h-screen">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen sticky top-0 py-lg px-md w-72 bg-surface-container-low border-r border-outline-variant">
+<div class="mb-xxl px-4">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">UniSmart</h1>
+</div>
+<div class="flex flex-col gap-base flex-grow">
+<nav class="space-y-1">
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Student Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">AI Module</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-lg flex items-center gap-md px-4">
+<img class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A professional close-up portrait of a female university faculty member, Dr. Sarah Jenkins, with a friendly yet authoritative expression. She is wearing professional business attire in a brightly lit academic office environment. The style is clean and corporate, featuring soft natural lighting and a shallow depth of field that keeps the focus on her face while subtly blurring the background of books and professional awards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB41Xk3K4nSMamSJIVHV5WcFn4XaSWgVm7xQVqtx_71zoYTVfXVFG90mYwSTxcdS9VA_ILsguDf1mRiMmoiafoHOhxCJr2lRpo-Ai9s7Nne-qKnRkHjKGrKilSQENDme8If-yuM9rOH2W5Nj7XXKa0pQiXyBWyapkVHIUTcPxqqfgUrWP5J_IOee2n4gbHd2UV_74zkIL-x1Hql42b630luxetNX8MRKO7ePH7TAmQXNuluHI2Jg-xIFPM7oaA4KaR4HUcz76mlEeEl"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-label-md text-on-surface truncate">Dr. Sarah Jenkins</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Senior Faculty, CS Dept</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-max-width mx-auto flex flex-col">
+<!-- Top Bar -->
+<header class="bg-surface border-b border-outline-variant h-16 flex justify-between items-center px-margin-desktop sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">school</span>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Student Profile</h2>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="hidden md:flex items-center gap-xs bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+            Edit Profile
+          </button>
+</div>
+</header>
+<div class="p-margin-mobile md:p-margin-desktop space-y-xl">
+<!-- Profile Header Section (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Main Info Card -->
+<div class="lg:col-span-8 bg-surface border border-outline-variant rounded-xl p-lg flex flex-col md:flex-row gap-xl items-center md:items-start relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16"></div>
+<div class="relative">
+<img alt="Student" class="w-32 h-32 rounded-xl object-cover border-4 border-surface shadow-sm" data-alt="A professional studio portrait of a young male university student with a confident and focused expression. He is dressed in a clean, modern white shirt against a neutral grey background. The lighting is high-key and professional, highlighting his youthful energy and academic commitment. The image maintains a clean, minimalist aesthetic consistent with a modern student management system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcjkbp5pMImMIhD5L3F3FYR0543Z6IiNYlQnMphkyNoGmcZLFS8hTylqJSvS8QmCMf19HLKjMiyX9CHK7V6iGAzSfH04qXVk1-4GRd-bHthAEyVQuPqG_i2gxl7MGbThZfjSg06Roli9BxaKiWlhFI6gyPgco2YATlGw25akEgREm-4tlZLJAmbXSTo2AFWhzopIM6lT25-ic50CmW9m-A1ADeWOfO7EavFEfZh8Jy4gI2QtlEdXgFuW8KRu95scjxZvXL3prAcovM"/>
+<span class="absolute -bottom-2 -right-2 bg-secondary text-on-secondary px-2 py-1 rounded-md text-label-sm font-label-sm">Active</span>
+</div>
+<div class="text-center md:text-left flex-grow">
+<h3 class="text-headline-lg font-headline-lg text-on-surface mb-1">Alex Harrison</h3>
+<div class="flex flex-wrap justify-center md:justify-start gap-md mb-lg">
+<span class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+<span class="text-body-sm font-body-sm">ID: US-2024-0891</span>
+</span>
+<span class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span class="text-body-sm font-body-sm">Batch: Fall 2024 (B3)</span>
+</span>
+<span class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+<span class="text-body-sm font-body-sm">a.harrison@university.edu</span>
+</span>
+</div>
+<div class="grid grid-cols-3 gap-md">
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant/30">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Current GPA</p>
+<p class="text-headline-sm font-headline-sm text-primary">3.82</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant/30">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Attendance</p>
+<p class="text-headline-sm font-headline-sm text-secondary">92%</p>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border border-outline-variant/30">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Credits</p>
+<p class="text-headline-sm font-headline-sm text-tertiary">42/120</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions / Status Card -->
+<div class="lg:col-span-4 bg-surface border border-outline-variant rounded-xl p-lg flex flex-col justify-between">
+<div>
+<h4 class="text-label-md font-label-md text-on-surface-variant mb-md">FACULTY NOTES</h4>
+<p class="text-body-sm font-body-sm text-on-surface italic bg-surface-container-lowest p-md rounded-lg border border-outline-variant/50">
+                "Alex shows great aptitude in Algorithm Analysis. Consistent participation in labs. Recommended for Undergraduate TA role next semester."
+              </p>
+</div>
+<div class="mt-lg space-y-md">
+<button class="w-full flex justify-between items-center px-4 py-3 bg-surface-container-high hover:bg-surface-container-highest rounded-lg transition-colors group">
+<span class="text-label-md font-label-md text-on-surface">View Digital Transcripts</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex justify-between items-center px-4 py-3 bg-surface-container-high hover:bg-surface-container-highest rounded-lg transition-colors group">
+<span class="text-label-md font-label-md text-on-surface">Schedule Advising Session</span>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">calendar_today</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Content Tabs -->
+<div class="w-full">
+<div class="flex border-b border-outline-variant overflow-x-auto scrollbar-hide">
+<button class="px-lg py-md text-label-md font-label-md whitespace-nowrap transition-all border-b-2 border-primary text-primary active-tab-indicator" id="tab-attendance" onclick="switchTab('attendance')">
+              Attendance History
+            </button>
+<button class="px-lg py-md text-label-md font-label-md whitespace-nowrap transition-all border-b-2 border-transparent text-on-surface-variant hover:text-on-surface" id="tab-risk" onclick="switchTab('risk')">
+              Academic Risk
+            </button>
+<button class="px-lg py-md text-label-md font-label-md whitespace-nowrap transition-all border-b-2 border-transparent text-on-surface-variant hover:text-on-surface" id="tab-personal" onclick="switchTab('personal')">
+              Personal Info
+            </button>
+</div>
+<div class="mt-lg">
+<!-- Attendance History Tab Content -->
+<div class="space-y-lg animate-in fade-in duration-500" id="content-attendance">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Data Vis: Weekly Trends -->
+<div class="lg:col-span-2 bg-surface border border-outline-variant rounded-xl p-lg">
+<div class="flex justify-between items-center mb-xxl">
+<h5 class="text-headline-sm font-headline-sm text-on-surface">Attendance Trends</h5>
+<select class="bg-surface-container-low border-outline-variant rounded-lg text-label-sm font-label-sm px-3 py-1">
+<option>Last 30 Days</option>
+<option>This Semester</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-base px-2">
+<!-- Bars -->
+<div class="flex flex-col items-center gap-sm flex-1">
+<div class="w-full bg-secondary rounded-t-lg attendance-bar" style="height: 90%;"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Mon</span>
+</div>
+<div class="flex flex-col items-center gap-sm flex-1">
+<div class="w-full bg-secondary rounded-t-lg attendance-bar" style="height: 100%;"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Tue</span>
+</div>
+<div class="flex flex-col items-center gap-sm flex-1">
+<div class="w-full bg-secondary-container rounded-t-lg attendance-bar" style="height: 40%;"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Wed</span>
+</div>
+<div class="flex flex-col items-center gap-sm flex-1">
+<div class="w-full bg-secondary rounded-t-lg attendance-bar" style="height: 85%;"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Thu</span>
+</div>
+<div class="flex flex-col items-center gap-sm flex-1">
+<div class="w-full bg-secondary rounded-t-lg attendance-bar" style="height: 95%;"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Fri</span>
+</div>
+<div class="flex flex-col items-center gap-sm flex-1">
+<div class="w-full bg-outline-variant/30 rounded-t-lg attendance-bar" style="height: 10%;"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sat</span>
+</div>
+<div class="flex flex-col items-center gap-sm flex-1">
+<div class="w-full bg-outline-variant/30 rounded-t-lg attendance-bar" style="height: 10%;"></div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+</div>
+<!-- Course Breakdown -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg">
+<h5 class="text-label-md font-label-md text-on-surface-variant mb-lg uppercase tracking-widest">COURSE BREAKDOWN</h5>
+<div class="space-y-md">
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<p class="text-label-md font-label-md">CS101: Algo</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Lecturer: Dr. Smith</p>
+</div>
+</div>
+<span class="text-label-md font-label-md text-secondary">98%</span>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">database</span>
+</div>
+<div>
+<p class="text-label-md font-label-md">DB302: SQL</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Lecturer: Prof. Lee</p>
+</div>
+</div>
+<span class="text-label-md font-label-md text-secondary">88%</span>
+</div>
+<div class="flex items-center justify-between p-md bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<div>
+<p class="text-label-md font-label-md">MA202: Calc</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Lecturer: Dr. Garcia</p>
+</div>
+</div>
+<span class="text-label-md font-label-md text-error">72%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Log Table -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+<h5 class="text-label-md font-label-md text-on-surface">Recent Logs</h5>
+<button class="text-primary text-label-sm font-label-sm hover:underline">Download PDF</button>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-3 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Date</th>
+<th class="px-lg py-3 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Time</th>
+<th class="px-lg py-3 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Course</th>
+<th class="px-lg py-3 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-lg py-3 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Method</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-4 text-body-sm font-body-sm">Oct 24, 2024</td>
+<td class="px-lg py-4 text-body-sm font-body-sm text-on-surface-variant">09:15 AM</td>
+<td class="px-lg py-4 text-body-sm font-body-sm">CS101: Algo</td>
+<td class="px-lg py-4">
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded-md text-label-sm font-label-sm">Present</span>
+</td>
+<td class="px-lg py-4 text-body-sm font-body-sm text-on-surface-variant">QR Scan</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-4 text-body-sm font-body-sm">Oct 24, 2024</td>
+<td class="px-lg py-4 text-body-sm font-body-sm text-on-surface-variant">02:30 PM</td>
+<td class="px-lg py-4 text-body-sm font-body-sm">MA202: Calc</td>
+<td class="px-lg py-4">
+<span class="bg-error/10 text-error px-2 py-1 rounded-md text-label-sm font-label-sm">Absent</span>
+</td>
+<td class="px-lg py-4 text-body-sm font-body-sm text-on-surface-variant">Manual</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-4 text-body-sm font-body-sm">Oct 23, 2024</td>
+<td class="px-lg py-4 text-body-sm font-body-sm text-on-surface-variant">11:00 AM</td>
+<td class="px-lg py-4 text-body-sm font-body-sm">DB302: SQL</td>
+<td class="px-lg py-4">
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded-md text-label-sm font-label-sm">Present</span>
+</td>
+<td class="px-lg py-4 text-body-sm font-body-sm text-on-surface-variant">Facial Recognition</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Academic Risk Tab Content (Hidden by default) -->
+<div class="hidden space-y-lg animate-in slide-in-from-bottom-4 duration-500" id="content-risk">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="bg-surface border border-outline-variant rounded-xl p-lg">
+<div class="flex items-center gap-md mb-lg">
+<span class="material-symbols-outlined text-error">warning</span>
+<h5 class="text-headline-sm font-headline-sm">Predictive Risk Assessment</h5>
+</div>
+<div class="flex items-center justify-center p-xxl relative">
+<svg class="w-48 h-48 -rotate-90">
+<circle cx="96" cy="96" fill="none" r="88" stroke="#e5e7eb" stroke-width="16"></circle>
+<circle cx="96" cy="96" fill="none" r="88" stroke="#ba1a1a" stroke-dasharray="552.92" stroke-dashoffset="450" stroke-linecap="round" stroke-width="16"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg font-headline-lg text-error">Low</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Risk Level</span>
+</div>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant text-center px-lg">
+                    Based on current performance and engagement, Alex has a 12% probability of failing any core module.
+                  </p>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-lg">
+<h5 class="text-label-md font-label-md text-on-surface-variant mb-lg uppercase tracking-widest">AI INSIGHTS</h5>
+<div class="space-y-md">
+<div class="p-md border-l-4 border-secondary bg-surface-container-low rounded-r-lg">
+<p class="font-label-md text-label-md text-secondary">Strong Performance</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Project completion rate is 100% across all computer science subjects.</p>
+</div>
+<div class="p-md border-l-4 border-error bg-surface-container-low rounded-r-lg">
+<p class="font-label-md text-label-md text-error">Declining Attendance</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Attendance in Calculus has dropped 15% in the last two weeks.</p>
+</div>
+<div class="p-md border-l-4 border-primary bg-surface-container-low rounded-r-lg">
+<p class="font-label-md text-label-md text-primary">Library Engagement</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Resource access frequency is 2x the batch average, indicating high self-study.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Personal Info Tab Content (Hidden by default) -->
+<div class="hidden animate-in fade-in duration-500" id="content-personal">
+<div class="bg-surface border border-outline-variant rounded-xl p-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
+<div class="space-y-md">
+<h6 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">CONTACT DETAILS</h6>
+<div class="space-y-sm">
+<p class="text-label-md font-label-md text-on-surface">Primary Phone</p>
+<p class="text-body-md font-body-md text-on-surface-variant">+1 (555) 123-4567</p>
+</div>
+<div class="space-y-sm">
+<p class="text-label-md font-label-md text-on-surface">Emergency Contact</p>
+<p class="text-body-md font-body-md text-on-surface-variant">Sarah Harrison (Mother) <br/> +1 (555) 987-6543</p>
+</div>
+</div>
+<div class="space-y-md">
+<h6 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">RESIDENCE</h6>
+<div class="space-y-sm">
+<p class="text-label-md font-label-md text-on-surface">Address</p>
+<p class="text-body-md font-body-md text-on-surface-variant">Unit 4B, Campus West Residence Hall <br/> 1200 University Ave, Tech City</p>
+</div>
+</div>
+<div class="space-y-md">
+<h6 class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-widest">MEDICAL INFO</h6>
+<div class="space-y-sm">
+<p class="text-label-md font-label-md text-on-surface">Blood Group</p>
+<p class="text-body-md font-body-md text-on-surface-variant">A Positive (A+)</p>
+</div>
+<div class="space-y-sm">
+<p class="text-label-md font-label-md text-on-surface">Allergies</p>
+<p class="text-body-md font-body-md text-on-surface-variant">None Reported</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Spacer for Bottom Nav on Mobile -->
+<div class="h-20 md:hidden"></div>
+</main>
+</div>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm">Attendance</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-sm font-label-sm">AI Insights</span>
+</a>
+</nav>
+<script>
+    function switchTab(tabName) {
+      const tabs = ['attendance', 'risk', 'personal'];
+      const buttons = {
+        'attendance': document.getElementById('tab-attendance'),
+        'risk': document.getElementById('tab-risk'),
+        'personal': document.getElementById('tab-personal')
+      };
+      
+      tabs.forEach(t => {
+        const content = document.getElementById(`content-${t}`);
+        const btn = buttons[t];
+        
+        if (t === tabName) {
+          content.classList.remove('hidden');
+          btn.classList.add('border-primary', 'text-primary');
+          btn.classList.remove('border-transparent', 'text-on-surface-variant');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('border-primary', 'text-primary');
+          btn.classList.add('border-transparent', 'text-on-surface-variant');
+        }
+      });
+    }
+
+    // Micro-interaction: Chart animation simulation on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const bars = document.querySelectorAll('.attendance-bar');
+      bars.forEach(bar => {
+        const finalHeight = bar.style.height;
+        bar.style.height = '0%';
+        setTimeout(() => {
+          bar.style.height = finalHeight;
+        }, 100);
+      });
+    });
+  </script>
+</body></html>

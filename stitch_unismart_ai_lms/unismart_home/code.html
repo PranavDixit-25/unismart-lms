@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>UniSmart | Next-Gen Academic Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0f0069",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "inverse-primary": "#c3c0ff",
+                    "primary": "#3525cd",
+                    "on-tertiary-fixed-variant": "#6900b3",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#e2e8f8",
+                    "secondary": "#006c49",
+                    "inverse-on-surface": "#ebf1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#6b00b7",
+                    "inverse-surface": "#2a313d",
+                    "on-secondary-fixed-variant": "#005236",
+                    "primary-fixed": "#e2dfff",
+                    "secondary-container": "#6cf8bb",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "outline": "#777587",
+                    "on-surface-variant": "#464555",
+                    "background": "#f9f9ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ddb7ff",
+                    "on-tertiary-container": "#ebd2ff",
+                    "on-surface": "#151c27",
+                    "tertiary-container": "#862dd4",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-fixed": "#f0dbff",
+                    "on-primary": "#ffffff",
+                    "on-background": "#151c27",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#00714d",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "on-tertiary-fixed": "#2c0051",
+                    "surface-container-highest": "#dce2f3",
+                    "secondary-fixed": "#6ffbbe",
+                    "surface-container": "#e7eefe",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d3daea",
+                    "surface-tint": "#4d44e3",
+                    "on-primary-container": "#dad7ff",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-variant": "#dce2f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "xxl": "48px",
+                    "gutter": "24px",
+                    "max-width": "1440px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Manrope"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "headline-md-mobile": ["Manrope"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Manrope"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-md-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #f9f9ff;
+            color: #151c27;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 50% -20%, #e2dfff 0%, #f9f9ff 70%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col">
+<!-- TopAppBar Component -->
+<header class="bg-surface docked full-width top-0 border-b border-outline-variant z-50 sticky">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-max-width mx-auto h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary font-bold text-headline-md">school</span>
+<span class="text-headline-md font-headline-md font-bold text-primary">UniSmart</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-primary font-semibold border-b-2 border-primary py-2 font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-2 font-label-md text-label-md" href="#">Institutions</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-2 font-label-md text-label-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-2 font-label-md text-label-md" href="#">About</a>
+</nav>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<button class="md:hidden material-symbols-outlined text-on-surface">menu</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="hero-gradient relative pt-xxl pb-xxl px-margin-mobile md:px-margin-desktop overflow-hidden">
+<div class="max-w-max-width mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center relative z-10">
+<div class="lg:col-span-7 space-y-lg">
+<div class="inline-flex items-center gap-2 bg-primary-fixed text-on-primary-fixed px-4 py-2 rounded-full shadow-sm">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Trusted by Ivy League Institutions</span>
+</div>
+<h1 class="text-headline-xl lg:text-[64px] lg:leading-[72px] font-headline-xl text-on-surface max-w-2xl">
+                        Next-Gen <span class="text-primary">Academic</span> Excellence
+                    </h1>
+<p class="text-body-lg text-on-surface-variant max-w-xl">
+                        Empowering faculty and administration with AI-driven insights, streamlined student management, and unified digital governance.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-md pt-md">
+<button class="bg-primary text-on-primary px-xl py-lg rounded-xl font-label-md text-label-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">admin_panel_settings</span>
+                            Admin Portal
+                        </button>
+<button class="bg-white border-2 border-outline-variant text-primary px-xl py-lg rounded-xl font-label-md text-label-md hover:bg-surface-container-low transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">supervisor_account</span>
+                            Faculty Login
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative hidden lg:block">
+<div class="relative w-full aspect-square rounded-[40px] overflow-hidden border border-outline-variant shadow-2xl">
+<img alt="Modern University Campus" class="w-full h-full object-cover" data-alt="A high-definition photograph of a futuristic university campus atrium during golden hour. The architecture features vast glass panes, sleek white concrete pillars, and lush indoor greenery that reflects the sunlight. Students are seen in soft-focus silhouettes walking between study pods, creating an atmosphere of quiet intellectual productivity and technological sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0VzbJRTUpFty1suhXaTle7zmbved5AC6j3s_hrXEWRTfI56cArwIS7LHLtAurArynRaGT3eAMLB7Db_WOpQ11i_px1U7-JXYpDY4BnN-DpofCncz6NlH6EKv1Th10wY2XXQTsHDwiqlFHDPxjOuEoX90KPW2RVVs2XIYMBo0dqqLcR2rwTgu59eHi4w3C_dzD-BfbLw5pUe4OPqBthZ0ow1_6zTyc2gQ1LO4kSqfJZmvSRVqDcpTut-fzQSZ7i0ySznwgxEPwhB2h"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-8 left-8 right-8 glass-card p-lg rounded-2xl flex items-center gap-md">
+<div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">psychology</span>
+</div>
+<div>
+<p class="text-on-surface font-semibold text-body-md">AI Module Active</p>
+<p class="text-on-surface-variant text-label-sm">Analyzing current semester trends</p>
+</div>
+</div>
+</div>
+<!-- Floating Stat UI -->
+<div class="absolute -top-6 -left-6 glass-card p-md rounded-xl shadow-lg border border-primary-fixed flex items-center gap-sm">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<span class="text-label-md font-bold text-on-surface">98% Retention</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="py-xxl bg-surface border-y border-outline-variant">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-xl">
+<div class="text-center space-y-xs">
+<p class="text-[48px] font-bold text-primary leading-none">50k+</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Active Students</p>
+</div>
+<div class="text-center space-y-xs">
+<p class="text-[48px] font-bold text-primary leading-none">100+</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Global Universities</p>
+</div>
+<div class="text-center space-y-xs">
+<p class="text-[48px] font-bold text-primary leading-none">2.4k</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Active Faculty</p>
+</div>
+<div class="text-center space-y-xs">
+<p class="text-[48px] font-bold text-primary leading-none">15+</p>
+<p class="text-label-md font-label-md text-on-surface-variant">AI Patent Modules</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid -->
+<section class="py-xxl px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<div class="mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Institutional Powerhouse</h2>
+<p class="text-body-md text-on-surface-variant">The tools you need to lead the next generation of scholars.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Large Feature Card -->
+<div class="md:col-span-8 bg-white border border-outline-variant rounded-3xl p-xl hover:shadow-md transition-all group overflow-hidden relative">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-primary text-[40px] mb-md">analytics</span>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-sm">Predictive Attendance</h3>
+<p class="text-body-md text-on-surface-variant max-w-md">Our AI engine analyzes historical engagement to identify at-risk students before they fall behind, enabling proactive faculty intervention.</p>
+</div>
+<img alt="Analytics Dashboard" class="absolute -bottom-12 -right-12 w-96 rounded-2xl opacity-10 group-hover:opacity-20 transition-opacity rotate-6" data-alt="A close-up view of a high-performance data analytics dashboard displayed on a sleek desktop monitor. The interface features vibrant indigo and emerald charts, floating data points, and a clean white background. The setting is a brightly lit, modern office with soft bokeh in the background, conveying a sense of clarity, precision, and professional institutional management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4-hc7Q-84nMviOLYmwf1dD3p6Psw5tFsjPk1miH6f_inWca9K9hXjP6p3KRrp6IDqS-J5qqGCKpLg375VEnBk6QXLqE1o6lSpURdDxv0OFlZNL49IfGk-_8wljhCvUojI9QVqG_UlnG3VVETxf8w994Bpm0mAbt0JVUMwkyJ5AJ2XFC5E61dqWHf91njDq2YWeYsi-5lH9BMLDqjhyus5QRyjrfeGXPJbO11OK2iuKOKorq-V-0l5S3Q3i5Ak0S37ru_Blo9Ze8Fb"/>
+</div>
+<!-- Small Feature Card -->
+<div class="md:col-span-4 bg-tertiary-container text-on-tertiary-container rounded-3xl p-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-[40px] mb-md">security</span>
+<h3 class="text-headline-sm font-headline-sm mb-sm">Secure Governance</h3>
+</div>
+<p class="text-body-sm">Enterprise-grade encryption for sensitive academic records and faculty research data.</p>
+</div>
+<!-- Small Feature Card -->
+<div class="md:col-span-4 bg-surface-container-low border border-outline-variant rounded-3xl p-xl">
+<span class="material-symbols-outlined text-secondary text-[40px] mb-md">groups_3</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-sm">Faculty Hub</h3>
+<p class="text-body-sm text-on-surface-variant">A unified workspace for course coordination, peer review, and departmental communications.</p>
+</div>
+<!-- Long Feature Card -->
+<div class="md:col-span-8 bg-surface-container border border-outline-variant rounded-3xl p-xl flex flex-col md:flex-row items-center gap-xl">
+<div class="flex-1">
+<span class="material-symbols-outlined text-primary text-[40px] mb-md">auto_awesome</span>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-sm">Smart Resource Allocator</h3>
+<p class="text-body-md text-on-surface-variant">Automated scheduling and classroom allocation based on real-time enrollment density and faculty availability.</p>
+</div>
+<div class="flex-shrink-0 grid grid-cols-2 gap-sm">
+<div class="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+</div>
+<div class="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">meeting_room</span>
+</div>
+<div class="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-sm col-span-2">
+<span class="material-symbols-outlined text-primary">dynamic_feed</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface text-inverse-on-surface pt-xxl pb-xl mt-xxl">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-xl border-b border-outline/30 pb-xxl">
+<div class="space-y-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed font-bold text-headline-md">school</span>
+<span class="text-headline-md font-headline-md font-bold text-white">UniSmart</span>
+</div>
+<p class="text-body-sm text-outline-variant max-w-xs">
+                        Defining the next standard for academic management systems worldwide. Integrated, intelligent, and institutional.
+                    </p>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-white mb-lg uppercase tracking-widest">Platform</h4>
+<ul class="space-y-sm">
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">Admin Dashboard</a></li>
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">Faculty Portal</a></li>
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">Student Records</a></li>
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">AI Insights</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-white mb-lg uppercase tracking-widest">Institution</h4>
+<ul class="space-y-sm">
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">Accreditation</a></li>
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">Research Partners</a></li>
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-body-sm text-outline-variant hover:text-white transition-colors" href="#">System Status</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-label-md font-label-md text-white mb-lg uppercase tracking-widest">Contact</h4>
+<ul class="space-y-sm">
+<li class="flex items-center gap-2 text-body-sm text-outline-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span> support@unismart.edu
+                        </li>
+<li class="flex items-center gap-2 text-body-sm text-outline-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Silicon Valley, CA
+                        </li>
+<li class="pt-md flex gap-md">
+<a class="w-10 h-10 rounded-full border border-outline/50 flex items-center justify-center hover:bg-primary transition-all" href="#">
+<img alt="Social Icon" class="opacity-70 invert" data-alt="A minimalist vector icon of a professional social networking platform logo, styled in crisp white against a dark background, representing global institutional connection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6KOVw1Mtpq_sENms7z6WHBYvszWkz3bf1PrL_ODb-KDrwhlYEBw8hfNOyJA9YxRi_vuAj1XSmcqkTw7AKxpXcDdbodD72aUBOtsttyWgTomTZ4G5BO08sicxAFr24kpDTWwyk8ueJ-dMX_RM0Iorc_EM9vgCnsgEBDHdYVcPyc-A6uR3PIkh5oVjLNoPytqHIU4qJPZ-ANqxl3z6lFX0g8VLH2HCMmtiNa4tjKG5kUJlSh3BlAqzxY3JzLE-Ns0PhpiToSU2njoBt"/>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-xl flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="text-label-sm text-outline-variant">© 2024 UniSmart Institutional Technologies. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="text-label-sm text-outline-variant hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="text-label-sm text-outline-variant hover:text-white transition-colors" href="#">Accessibility</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar for Mobile -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 md:hidden bg-surface border-t border-outline-variant">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-label-sm font-label-sm">Attendance</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-sm font-label-sm">AI Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm font-label-sm">Profile</span>
+</div>
+</nav>
+<script>
+        // Smooth scroll interaction
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple Fade-in intersection observer
+        const observerOptions = {
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
